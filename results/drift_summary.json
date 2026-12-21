@@ -1,0 +1,19 @@
+{
+ "model_version": "1",
+ "real_retrain_months": [],
+ "planted_retrain_months": [
+  "2026-11"
+ ],
+ "planted_months": [
+  "2026-09",
+  "2026-10",
+  "2026-11"
+ ],
+ "late_flag_first_psi_warn_month": "2026-08",
+ "late_flag_first_level_shift_month": "2026-05",
+ "late_flag_max_psi": 0.17096792754118842,
+ "real_max_psi": 0.24537981884363186,
+ "planted_max_psi": 3.717482685384638,
+ "real_rolling_brier_last": 0.037788268764835375,
+ "val_brier": 0.03722610617878627
+}

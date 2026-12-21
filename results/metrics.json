@@ -221,11 +221,11 @@
  },
  "shap_note": "Mean absolute TreeSHAP contributions; associations in the data, not causes.",
  "mlflow": {
-  "run_id": "321c7d52cbdb4b3ab5875d1c376240c5",
-  "model_uri": "models:/m-b910e478b0e5400a815efa3128c1775f"
+  "run_id": "137aef2de60148308467ef4efd097235",
+  "model_uri": "models:/m-acf50380a29d40d29bc1de73a9f3a1a6"
  },
  "registry": {
-  "version": 2,
+  "version": 3,
   "promoted_to_champion": true,
   "val_pr_auc": 0.3853418920241568,
   "previous_champion_val_pr_auc": 0.3853418920241568

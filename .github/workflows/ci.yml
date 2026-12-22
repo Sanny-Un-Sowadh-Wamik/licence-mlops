@@ -15,7 +15,7 @@ jobs:
       - run: make typecheck
       - run: make test            # includes the registry round trip, API, leakage and drift-replay tests
       - name: training smoke test on synthetic data
-        run: uv run python -m licmlops.smoke
+        run: make smoke
   image:
     needs: test
     runs-on: ubuntu-latest

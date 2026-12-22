@@ -1,4 +1,4 @@
-"""Render MODEL_CARD.md, RESUME_BULLETS.md and the README results table from results/*.json (every figure from code)."""
+"""Render MODEL_CARD.md and the README results table from results/*.json (every figure from code)."""
 
 from __future__ import annotations
 
@@ -112,25 +112,10 @@ raised {len(d["real_retrain_months"])} alerts; with a planted shift it fired in 
 """
 
 
-def bullets(m: dict, d: dict, lt: dict) -> str:
-    t = m["metrics"]["test"]
-    ci = m["bootstrap_ci_test"]
-    return (
-        "# Resume bullets (numbers from code)\n\n"
-        f"- Shipped a containerised, MLflow-tracked suburb-month model of new licence openings (test PR-AUC {t['lightgbm_calibrated']['pr_auc']:.3f} vs {t['rolling_12m_rate']['pr_auc']:.3f} for a rolling-rate baseline, "
-        f"95% CI gain +{ci['rolling_12m_rate']['pr_auc_gain_of_champion'][0]:.3f} to +{ci['rolling_12m_rate']['pr_auc_gain_of_champion'][1]:.3f}), with a registry alias driving the FastAPI service.\n"
-        f"- Kept evaluation honest: strict time-based splits, a leakage test that fails on future data, calibration (ECE {m['ece_test']['lightgbm_calibrated']:.4f}), clustered bootstrap CIs, and subgroup reporting; found and removed a time-proxy feature during drift monitoring.\n"
-        f"- Built drift monitoring (PSI/KS, label-delay-aware performance, retrain rule) with a month-by-month replay: no false alerts on {len(d['real_retrain_months'])} real months, alert fired on a planted shift, and the 2026-04 publisher recode detected as a level shift.\n"
-        f"- Load-tested the API with Locust: {lt['requests']:,} requests, {lt['failures']} failures, p50 {lt['p50']:.0f} ms, p95 {lt['p95']:.0f} ms at {lt['rps']:.0f} req/s on a laptop.\n"
-        "- CI/CD with GitHub Actions: lint, type check, tests, training smoke test, image build, registry push only on version tags.\n"
-    )
-
-
 def sync() -> None:
     m, d, lt = load()
     Path("docs").mkdir(exist_ok=True)
     Path("MODEL_CARD.md").write_text(model_card(m, d, lt), encoding="utf8")
-    Path("docs/RESUME_BULLETS.md").write_text(bullets(m, d, lt), encoding="utf8")
     p = Path("README.md")
     p.write_text(
         re.sub(

@@ -5,7 +5,7 @@
 A deliberately modest model wrapped in real engineering: for every Victorian suburb and month, the probability that **at least one genuinely
 new liquor licence appears next month**. The deliverable is the pipeline around it: a leakage-tested panel, honest time-based evaluation,
 calibrated probabilities, MLflow tracking and registry, a FastAPI service driven by the registry alias, container files, CI/CD, drift
-monitoring with a month-by-month replay, and a load test. Built on the [P01 lakehouse](../p01-liquor-lakehouse).
+monitoring with a month-by-month replay, and a load test. Built on the [P01 lakehouse](https://github.com/Sanny-Un-Sowadh-Wamik/liquor-licence-lakehouse).
 
 ## Results
 

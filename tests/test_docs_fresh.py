@@ -13,4 +13,3 @@ def test_readme_table_and_model_card_match_results():
     block = readme[readme.index(docs.START) + len(docs.START) : readme.index(docs.END)]
     assert block == docs.table(m, d, lt)
     assert Path("MODEL_CARD.md").read_text() == docs.model_card(m, d, lt)
-    assert Path("docs/RESUME_BULLETS.md").read_text() == docs.bullets(m, d, lt)
